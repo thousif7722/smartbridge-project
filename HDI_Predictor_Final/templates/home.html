@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Home | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Machine Learning Web Application</p>
+            <h1>Human Development Index Predictor</h1>
+            <p class="hero-text">
+                Estimate a country's HDI score from life expectancy, education indicators,
+                and Gross National Income per capita using a trained Linear Regression model.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('predict') }}">Start Prediction</a>
+                <a class="btn btn-outline-primary btn-lg" href="#workflow">View Workflow</a>
+            </div>
+        </div>
+        <div class="hero-panel" aria-label="Model summary">
+            <div class="metric-card">
+                <span>{{ summary.records }}</span>
+                <p>Dataset Records</p>
+            </div>
+            <div class="metric-card">
+                <span>{{ summary.countries }}</span>
+                <p>Countries</p>
+            </div>
+            <div class="metric-card">
+                <span>{{ summary.avg_hdi }}</span>
+                <p>Average HDI</p>
+            </div>
+            <div class="metric-card">
+                <span>{{ summary.highest_country }}</span>
+                <p>Top Sample</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">About HDI</p>
+            <h2>What the system predicts</h2>
+            <p>
+                HDI is a composite measure of human development based on health,
+                education, and income. This application predicts an HDI score and
+                maps it into a development category.
+            </p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>Health Indicator</h3>
+                <p>Life expectancy is used as the primary health dimension.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Education Indicators</h3>
+                <p>Mean and expected years of schooling represent educational progress.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Income Indicator</h3>
+                <p>GNI per capita captures standard of living and economic capacity.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">04</span>
+                <h3>Category Mapping</h3>
+                <p>The final score is classified as Very High, High, Medium, or Low.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section muted-section" id="workflow">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">System Workflow</p>
+            <h2>From input form to prediction result</h2>
+        </div>
+        <div class="workflow-row">
+            <div class="workflow-step">
+                <span>1</span>
+                <p>User Inputs</p>
+            </div>
+            <div class="workflow-step">
+                <span>2</span>
+                <p>Validation</p>
+            </div>
+            <div class="workflow-step">
+                <span>3</span>
+                <p>Feature Vector</p>
+            </div>
+            <div class="workflow-step">
+                <span>4</span>
+                <p>ML Model</p>
+            </div>
+            <div class="workflow-step">
+                <span>5</span>
+                <p>HDI Category</p>
+            </div>
+            <div class="workflow-step">
+                <span>6</span>
+                <p>Result Page</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container tech-layout">
+        <div>
+            <p class="eyebrow">Technology Stack</p>
+            <h2>Built for mentor review and GitHub submission</h2>
+            <p>
+                The project uses Flask for routing, Pandas and scikit-learn for
+                the ML pipeline, Pickle for model storage, and Bootstrap 5 with
+                custom CSS for a responsive interface.
+            </p>
+        </div>
+        <div class="tech-grid">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Scikit-learn</span>
+            <span>Pickle</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Bootstrap 5</span>
+            <span>JavaScript</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header result-header">
+    <div class="container">
+        <p class="eyebrow">Result Page</p>
+        <h1>Predicted HDI for {{ result.country_name }}</h1>
+        <p>The model has generated an estimated HDI score and development category.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container result-layout">
+        <div class="result-card category-{{ result.category | lower | replace(' ', '-') }}">
+            <p class="eyebrow">Predicted HDI Score</p>
+            <div class="score-display">{{ "%.3f"|format(result.score) }}</div>
+            <div class="score-bar" aria-label="HDI score">
+                <span style="width: {{ result.score_percent }}%"></span>
+            </div>
+            <div class="result-meta">
+                <div>
+                    <span>Predicted Category</span>
+                    <strong>{{ result.category }}</strong>
+                </div>
+                <div>
+                    <span>Prediction Confidence</span>
+                    <strong>{{ result.confidence }}%</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="recommendation-card">
+            <h2>Recommendation Message</h2>
+            <p>{{ result.recommendation }}</p>
+            <div class="category-scale">
+                <span class="very-high">Very High</span>
+                <span class="high">High</span>
+                <span class="medium">Medium</span>
+                <span class="low">Low</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section muted-section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Submitted Features</p>
+            <h2>Input values used by the model</h2>
+        </div>
+        <div class="input-summary-grid">
+            {% for label, value in result.inputs.items() %}
+                <div class="input-summary-card">
+                    <span>{{ label }}</span>
+                    <strong>
+                        {% if "GNI" in label %}
+                            ${{ "{:,.0f}".format(value) }}
+                        {% else %}
+                            {{ value }}
+                        {% endif %}
+                    </strong>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="result-actions">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">Predict Again</a>
+            <a href="{{ url_for('home') }}" class="btn btn-outline-primary btn-lg">Navigation Back Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

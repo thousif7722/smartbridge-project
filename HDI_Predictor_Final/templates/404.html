@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p>The page you requested does not exist.</p>
+        <a class="btn btn-primary" href="{{ url_for('home') }}">Go Home</a>
+    </div>
+</section>
+{% endblock %}
+

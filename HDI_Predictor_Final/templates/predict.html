@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Predict HDI | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">Prediction Page</p>
+        <h1>Enter development indicators</h1>
+        <p>Fill in the country details below to estimate the HDI score and category.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container prediction-layout">
+        <aside class="sample-panel">
+            <h2>Quick Samples</h2>
+            <p>Use a sample to test the UI quickly, then change any values.</p>
+            <div class="sample-list">
+                {% for sample in sample_inputs %}
+                    <button class="sample-button" type="button" data-sample='{{ sample | tojson }}'>
+                        {{ sample.name }}
+                    </button>
+                {% endfor %}
+            </div>
+            <div class="range-note">
+                <h3>Accepted Input Ranges</h3>
+                <ul>
+                    {% for key, rule in input_rules.items() %}
+                        <li>{{ feature_labels[key] }}: {{ rule.min|int }} to {{ rule.max|int }} {{ rule.unit }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+
+        <form class="prediction-form" method="post" action="{{ url_for('predict') }}" novalidate>
+            <div class="form-section-title">
+                <h2>HDI Prediction Form</h2>
+                <p>All fields are required for the model input vector.</p>
+            </div>
+
+            <div class="mb-3">
+                <label for="country_name" class="form-label">Country Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="country_name"
+                    name="country_name"
+                    placeholder="Example: India"
+                    value="{{ form_values.get('country_name', '') }}"
+                    required
+                >
+            </div>
+
+            <div class="form-grid">
+                <div class="mb-3">
+                    <label for="life_expectancy" class="form-label">Life Expectancy</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="30"
+                        max="100"
+                        class="form-control"
+                        id="life_expectancy"
+                        name="life_expectancy"
+                        placeholder="Example: 67.7"
+                        value="{{ form_values.get('life_expectancy', '') }}"
+                        required
+                    >
+                    <div class="form-text">Average lifespan in years.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="mean_years_schooling" class="form-label">Mean Years of Schooling</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="20"
+                        class="form-control"
+                        id="mean_years_schooling"
+                        name="mean_years_schooling"
+                        placeholder="Example: 6.7"
+                        value="{{ form_values.get('mean_years_schooling', '') }}"
+                        required
+                    >
+                    <div class="form-text">Average years completed by adults.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="expected_years_schooling" class="form-label">Expected Years of Schooling</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="25"
+                        class="form-control"
+                        id="expected_years_schooling"
+                        name="expected_years_schooling"
+                        placeholder="Example: 11.9"
+                        value="{{ form_values.get('expected_years_schooling', '') }}"
+                        required
+                    >
+                    <div class="form-text">Expected education years for children.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="gni_per_capita" class="form-label">GNI Per Capita</label>
+                    <input
+                        type="number"
+                        step="1"
+                        min="100"
+                        max="150000"
+                        class="form-control"
+                        id="gni_per_capita"
+                        name="gni_per_capita"
+                        placeholder="Example: 6590"
+                        value="{{ form_values.get('gni_per_capita', '') }}"
+                        required
+                    >
+                    <div class="form-text">Gross National Income per person in USD.</div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">Predict HDI</button>
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-lg">Back Home</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
